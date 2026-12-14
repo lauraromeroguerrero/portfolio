@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laura Romero · Portfolio de Marketing Digital</title>
+<meta name="description" content="Portfolio de Laura Romero: redes sociales, marketing digital y e-commerce.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@800;900&family=Herr+Von+Muellerhoff&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+/* Amsterdam Fair no está en Google Fonts: instálala en el equipo o copia el archivo a fonts/AmsterdamFair.woff2 (.otf/.ttf) */
+@font-face{font-family:'Amsterdam Fair';src:local('Amsterdam Fair'),local('AmsterdamFair'),url('fonts/AmsterdamFair.woff2') format('woff2'),url('fonts/AmsterdamFair.otf') format('opentype'),url('fonts/AmsterdamFair.ttf') format('truetype');font-display:swap}
+:root{--bg:#e6e6e6;--bg2:#f4f4f2;--ink:#1e1e1e;--muted:#5b5b58;--card:#dcdcd8;--blue:#2f5bff;--bluel:#7c97ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1640px;margin:0 auto;padding:0 clamp(20px,4vw,64px);width:100%}
+h1,h2,h3{font-family:Montserrat,sans-serif;font-weight:900;letter-spacing:-.04em;line-height:.95}
+h2{font-size:clamp(2.4rem,5.5vw,4.4rem)}
+.eyebrow{font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:14px;display:block}
+.ph{background:var(--card);border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:.82rem;padding:12px}
+.tag{font-size:.7rem;font-weight:600;color:var(--blue);letter-spacing:.06em}
+.note{font-size:.75rem;color:var(--muted);font-style:italic}
+
+/* ===== páginas (paneles) ===== */
+.panel{min-height:100vh;min-height:100svh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;padding:84px 0 40px;position:relative;overflow:hidden}
+.p-grey{background:#e6e6e6}.p-light{background:#f4f4f2}
+.p-dark{background:#141414;color:#f3f3f3}
+.p-blue{background:var(--blue);color:#fff}
+.p-blue .eyebrow,.p-dark .eyebrow{color:rgba(255,255,255,.75)}
+.p-dark .eyebrow{color:var(--bluel)}
+.p-dark .note{color:#999}
+
+/* nav */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--blue);z-index:100}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(230,230,230,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.08)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:'Amsterdam Fair','Herr Von Muellerhoff',cursive;font-size:2.6rem;color:var(--blue);line-height:1}
+nav ul{display:flex;gap:28px;list-style:none;font-size:.85rem;font-weight:500}
+nav ul a{position:relative}
+nav ul a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--blue);transition:width .3s}
+nav ul a:hover::after{width:100%}
+.btn{display:inline-block;padding:13px 26px;border-radius:999px;font-weight:600;font-size:.9rem;border:1.5px solid var(--ink);transition:.25s}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.dark:hover{background:var(--blue);border-color:var(--blue)}
+.btn.line:hover{background:var(--ink);color:#fff}
+.btn.sm{padding:9px 20px;font-size:.8rem}
+.p-dark .btn.dark{background:#fff;color:#1e1e1e;border-color:#fff}
+.p-dark .btn.dark:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.p-dark .btn.line{color:#fff;border-color:#fff}
+.p-dark .btn.line:hover{background:#fff;color:#1e1e1e}
+
+/* puntos laterales */
+.dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;gap:12px;mix-blend-mode:difference}
+.dots a{width:9px;height:9px;border-radius:50%;border:1.5px solid #fff;transition:.3s;display:block}
+.dots a.on{background:#fff;transform:scale(1.5)}
+
+/* hero */
+.hero{padding-top:64px}
+.hero .sub{text-align:center;font-size:clamp(.78rem,1.1vw,.95rem);font-weight:500;margin-bottom:2vh}
+.hero .big{position:relative;text-align:center}
+.hero h1{font-size:min(19vw,36vh);letter-spacing:-.07em;line-height:.9;padding:.04em .04em .12em;white-space:nowrap}
+.hero .sig{position:absolute;right:5%;bottom:-6%;font-family:'Amsterdam Fair','Herr Von Muellerhoff',cursive;font-size:min(12vw,21vh);color:var(--blue);white-space:nowrap;line-height:1}
+.hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:min(9vh,70px)}
+.marquee{position:absolute;left:0;right:0;bottom:0;overflow:hidden;background:var(--ink);color:var(--bg);padding:14px 0}
+.marquee div{display:flex;gap:44px;width:max-content;white-space:nowrap;animation:mq 30s linear infinite;font-family:Montserrat;font-weight:900;font-size:1.3rem;letter-spacing:-.03em}
+.marquee i{font-style:normal;color:var(--bluel)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sobre mí */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:80px;align-items:center}
+.portrait{width:100%;height:min(80vh,820px);object-fit:cover;object-position:center top;border-radius:20px;display:block}
+.about p{margin-top:18px;color:#333;font-size:1.05rem;max-width:760px}
+
+/* herramientas */
+.p-dark h2{font-size:clamp(2rem,4vw,3.4rem);margin-bottom:28px}
+.p-dark h2 em{font-style:normal;color:var(--bluel)}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tile{border:1px solid #333;border-radius:22px;padding:22px;background:#1b1b1b;display:flex;flex-direction:column;gap:10px;will-change:transform;transition:border-color .3s,transform .15s}
+.tile:hover{border-color:var(--bluel)}
+.tile.hl{border-color:var(--blue);background:linear-gradient(160deg,#16204a,#1b1b1b)}
+.tile.wide{grid-column:span 2}
+.tile .n{font-size:.72rem;color:var(--bluel);font-weight:600;letter-spacing:.14em}
+.tile h3{font-size:1.2rem;letter-spacing:-.02em;line-height:1.15}
+.tile p{font-size:.86rem;color:#aaa}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#1e1e1e;border-radius:999px;padding:6px 14px 6px 7px;font-size:.78rem;font-weight:600;transition:transform .3s}
+.chip:hover{transform:translateY(-3px)}
+.chip img{width:22px;height:22px;object-fit:contain}
+.chip b{width:22px;height:22px;border-radius:6px;background:#eee;display:grid;place-items:center;font-size:.6rem}
+.chip .adobe{width:22px;height:22px;border-radius:5px;display:grid;place-items:center;font:800 .62rem Inter,sans-serif;font-style:normal}
+
+/* separadores de bloque */
+.part{flex-direction:column;justify-content:center;align-items:flex-start}
+.part .num{font-family:Montserrat;font-weight:900;font-size:1.2rem;opacity:.8}
+.part h2{font-size:clamp(3.4rem,13vw,13rem);letter-spacing:-.06em;line-height:.88;margin:10px 0 28px}
+.part .subs{font-size:clamp(1rem,1.8vw,1.5rem);font-weight:500;border-top:2px solid rgba(255,255,255,.6);padding-top:18px;width:100%}
+
+/* casos */
+.case{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:center;width:100%}
+.case.rev{grid-template-columns:1fr 1.1fr}
+.case.rev .media{order:2}
+.case.full{grid-template-columns:1fr;gap:28px}
+.case h3{font-size:clamp(1.9rem,4vw,3.2rem);margin-bottom:18px}
+.case p{color:#333;font-size:.98rem;margin-bottom:14px}
+.case ul{list-style:none;margin-top:16px}
+.case li{padding:11px 0;border-top:1px solid rgba(0,0,0,.25);font-size:.92rem}
+.case li b{display:block;font-weight:600}
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:640px}
+.grid6 .ph{aspect-ratio:4/5;border-radius:6px;transition:transform .4s,background .4s,color .4s}
+.grid6 .ph:hover{transform:scale(1.04);background:var(--blue);color:#fff;z-index:2}
+.phones{display:flex;gap:clamp(12px,2vw,28px);justify-content:center;flex-wrap:wrap}
+.phones.five{flex-wrap:nowrap}
+figure{margin:0;text-align:left}
+figcaption{margin-top:14px;font-size:.9rem;font-weight:600}
+figcaption small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
+.phone{height:min(52vh,520px);aspect-ratio:9/18;border-radius:26px;border:6px solid #fff;box-shadow:0 8px 24px rgba(0,0,0,.12);background:var(--card);display:flex;align-items:center;justify-content:center;text-align:center;font-size:.75rem;color:var(--muted);padding:8px;cursor:zoom-in;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.phone:hover{transform:translateY(-8px);box-shadow:0 18px 36px rgba(0,0,0,.2)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kpi{background:#fff;border-radius:18px;padding:28px;transition:transform .4s,box-shadow .4s}
+.kpi:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(0,0,0,.1)}
+.kpi b{font-family:Montserrat;font-weight:900;font-size:clamp(2.6rem,5vw,4.4rem);letter-spacing:-.05em;line-height:1;color:var(--blue)}
+.kpi span{display:block;font-size:.86rem;color:var(--muted);margin-top:8px}
+
+/* proceso */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin:46px 0 60px}
+.step{border-top:3px solid var(--ink);padding-top:16px;transition:border-color .4s,transform .4s}
+.step:hover{border-color:var(--blue);transform:translateY(-6px)}
+.step small{color:var(--blue);font-weight:600;font-size:.75rem}
+.step h3{font-size:1.3rem;letter-spacing:-.02em;line-height:1.1;margin:8px 0}
+.step p{font-size:.9rem;color:var(--muted)}
+.big-blue{font-family:Montserrat;font-weight:900;color:var(--blue);font-size:clamp(2.2rem,6vw,5rem);letter-spacing:-.05em;line-height:.95}
+.cert{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:28px}
+.cert .ph{aspect-ratio:4/3}
+
+/* contacto */
+.contact{text-align:center;flex-direction:column;justify-content:center}
+.contact h2{font-size:clamp(2.8rem,8vw,6.5rem)}
+.contact h2 span{font-family:'Amsterdam Fair','Herr Von Muellerhoff',cursive;font-weight:400;color:var(--bluel);letter-spacing:0;font-size:1.6em}
+.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:40px 0}
+.contact footer{position:absolute;bottom:18px;left:0;right:0;font-size:.8rem;color:#888}
+
+/* pop-up */
+.pop{position:fixed;inset:0;z-index:200;display:grid;place-items:center;pointer-events:none;opacity:0;background:rgba(20,20,20,.5);backdrop-filter:blur(8px);transition:opacity .3s}
+.pop.on{opacity:1}
+.pop .phone{height:min(86vh,900px);transform:scale(.9);transition:transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 30px 80px rgba(0,0,0,.5);font-size:1rem;cursor:default}
+.pop.on .phone{transform:none}
+
+/* animaciones: cada página se monta al entrar */
+.hero h1 .ch{display:inline-block;opacity:0;transform:translateY(60%) rotate(5deg);animation:up .95s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*60ms + .2s)}
+@keyframes up{to{opacity:1;transform:none}}
+.hero .sig{transform:translateY(var(--py,0px)) rotate(-6deg);clip-path:inset(-10% 100% -10% 0);animation:wipe 1.7s 1.1s cubic-bezier(.6,.1,.2,1) forwards}
+@keyframes wipe{to{clip-path:inset(-10% -5% -10% 0)}}
+.hero .sub,.hero .cta{opacity:0;animation:fade 1s 1.5s forwards}
+.hero .sub{animation-delay:.1s}
+@keyframes fade{to{opacity:1}}
+.js .panel .rv,.js .panel .stag>*{opacity:0;transform:translateY(60px) scale(.97);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*90ms + 120ms)}
+.js .panel.active .rv,.js .panel.active .stag>*{opacity:1;transform:none}
+.js .part h2.rv{transform:translateX(-80px)}
+.js .panel.active .part h2.rv,.js .part.active h2.rv{transform:none}
+.js .panel:not(.active) .phone,.js .panel:not(.active) .kpi{transition-delay:0s}
+.panel.part::after{content:"↓";position:absolute;right:clamp(20px,4vw,64px);bottom:30px;font-size:2rem;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.stag>*,.hero h1 .ch,.hero .sub,.hero .cta{opacity:1!important;transform:none!important}.hero .sig{clip-path:none}html{scroll-behavior:auto}}
+
+@media(max-width:980px),(max-height:620px){
+  html{scroll-snap-type:none}
+  .panel{scroll-snap-stop:normal;min-height:auto;padding:90px 0 60px}
+  .hero{min-height:100svh}
+  nav ul{display:none}.dots{display:none}
+  .about,.case,.case.rev{grid-template-columns:1fr;gap:34px}
+  .case.rev .media{order:0}
+  .tgrid,.steps{grid-template-columns:1fr 1fr}
+  .phones.five{flex-wrap:wrap}
+  .phone{height:min(60vh,420px)}
+}
+@media(max-width:560px){.tgrid,.steps{grid-template-columns:1fr}.tile.wide{grid-column:auto}}
+.hdr{display:grid;grid-template-columns:1fr 1.5fr;gap:50px;align-items:end}
+.hdr h3{margin:0}
+.hdr p{margin:0;max-width:520px}
+.hdr ul{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px;margin:0}
+.hdr ul.two{grid-template-columns:repeat(2,1fr)}
+.phones.five.sm .phone{height:min(44vh,470px)}
+.phones.five.sm{align-items:flex-start}
+.phones.five.sm figure{flex:0 1 auto}
+.hito{background:rgba(47,91,255,.08);border-left:3px solid var(--blue);border-radius:0 14px 14px 0;padding:18px 22px;margin-top:26px;max-width:560px}
+.hito small{display:block;font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+.hito span{font-size:1.02rem;font-weight:500}
+@media(max-width:980px){.hdr{grid-template-columns:1fr}.hdr ul,.hdr ul.two{grid-template-columns:1fr}}
+.phones.sm{flex-wrap:nowrap;justify-content:flex-start;gap:clamp(10px,1.5vw,22px)}
+.phones.sm .phone{height:min(52vh,520px)}
+.pop.on{pointer-events:auto;cursor:zoom-out}
+.pop .phone{cursor:default}
+.pop .x{position:fixed;top:22px;right:26px;width:46px;height:46px;border-radius:50%;border:none;background:#fff;color:#1e1e1e;font-size:1.1rem;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.3);transition:transform .25s,background .25s,color .25s}
+.pop .x:hover{transform:rotate(90deg);background:var(--blue);color:#fff}
+</style>
+</head>
+<body>
+<div class="progress"></div>
+<nav><div class="wrap">
+  <a href="#top" class="logo">Laura Romero</a>
+  <ul>
+    <li><a href="#sobre-mi">Sobre mí</a></li>
+    <li><a href="#herramientas">Herramientas</a></li>
+    <li><a href="#trabajos">Trabajos</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="#contacto" class="btn dark sm">Hablemos</a>
+</div></nav>
+<div class="dots"></div>
+
+<header class="panel p-grey hero" id="top" data-t="Inicio"><div class="wrap">
+  <p class="sub">Marketing Digital · Social Media · E-commerce · B2C + B2B</p>
+  <div class="big"><h1>portfolio</h1><span class="sig">Laura Romero</span></div>
+  <div class="cta">
+    <a href="#trabajos" class="btn dark">Ver trabajos</a>
+    <a href="#contacto" class="btn line">Contactar</a>
+  </div>
+</div>
+<div class="marquee" aria-hidden="true"><div>
+  <span>Social Media</span><i>✦</i><span>Influencers</span><i>✦</i><span>Email Marketing</span><i>✦</i><span>E-commerce</span><i>✦</i><span>UX y conversión</span><i>✦</i><span>Contenido</span><i>✦</i>
+  <span>Social Media</span><i>✦</i><span>Influencers</span><i>✦</i><span>Email Marketing</span><i>✦</i><span>E-commerce</span><i>✦</i><span>UX y conversión</span><i>✦</i><span>Contenido</span><i>✦</i>
+</div></div></header>
+
+<section class="panel p-light" id="sobre-mi" data-t="Sobre mí"><div class="wrap about">
+  <img class="portrait rv" src="img/laura.jpg" alt="Laura Romero">
+  <div>
+    <h2 class="rv">Sobre mí</h2>
+    <p class="rv">Soy Laura, profesional de marketing digital y comunicación. Me muevo sobre todo en el entorno B2C, aunque también conozco el B2B, y me interesa que la estrategia, el contenido y la experiencia de compra funcionen como un todo.</p>
+    <p class="rv">Trabajo en redes sociales, email marketing y automatizaciones, campañas en Meta Ads, colaboraciones con creadores de contenido y operativa de e-commerce.</p>
+    <p class="rv">Mi formación en Marketing y Publicidad y mi paso por atención al cliente me dan una mirada cuidada con la imagen de marca y centrada en las personas. Mi objetivo es construir comunidad, mejorar la experiencia de compra y convertir el interés en resultados.</p>
+  </div>
+</div></section>
+
+<section class="panel p-dark" id="herramientas" data-t="Herramientas"><div class="wrap">
+  <span class="eyebrow rv">Conocimientos</span>
+  <h2 class="rv">Mi caja de <em>herramientas.</em></h2>
+  <div class="tgrid stag">
+    <div class="tile"><span class="n">01</span><h3>Diseño y edición</h3><p>Plantillas, carruseles, sistemas visuales y edición de reels y TikToks.</p><div class="chips">
+    <span class="chip"><img src="https://cdn.simpleicons.org/canva/00C4CC" alt="Canva" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:this.alt.slice(0,2)}))">Canva</span>
+    <span class="chip"><img src="https://cdn.simpleicons.org/figma/F24E1E" alt="Figma" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:this.alt.slice(0,2)}))">Figma</span>
+    <span class="chip"><i class="adobe" style="background:#001e36;color:#31a8ff">Ps</i>Photoshop</span>
+    <span class="chip"><i class="adobe" style="background:#330000;color:#ff9a00">Ai</i>Illustrator</span>
+    <span class="chip"><i class="adobe" style="background:#00005b;color:#9999ff">Pr</i>Premiere Pro</span>
+    <span class="chip"><img src="https://cdn.simpleicons.org/capcut/000000" alt="CapCut" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:this.alt.slice(0,2)}))">CapCut</span>
+    </div></div>
+    <div class="tile"><span class="n">02</span><h3>Redes sociales</h3><p>Gestión de comunidad y contenido adaptado a cada plataforma.</p><div class="chips">
+    <span class="chip"><img src="https://cdn.simpleicons.org/instagram/E4405F" alt="Instagram" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:this.alt.slice(0,2)}))">Instagram</span>
+    <span class="chip"><img src="https://cdn.simpleicons.org/tiktok/000000" alt="TikTok" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:this.alt.slice(0,2)}))">TikTok</span>
+    <span class="chip"><img src="https://cdn.simpleicons.org/linkedin/0A66C2" alt="LinkedIn" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:this.alt.slice(0,2)}))">LinkedIn</span>
+    </div></div>
+    <div class="tile"><span class="n">03</span><h3>Publicidad y email marketing</h3><p>Campañas B2C y B2B, programación, flujos y automatizaciones.</p><div class="chips">
+    <span class="chip"><img src="https://cdn.simpleicons.org/meta/0866FF" alt="Meta Ads y Business Suite" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:this.alt.slice(0,2)}))">Meta Ads y Business Suite</span>
+    <span class="chip"><img src="https://cdn.simpleicons.org/mailchimp/241C15" alt="Mailchimp" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:this.alt.slice(0,2)}))">Mailchimp</span>
+    </div></div>
+    <div class="tile"><span class="n">04</span><h3>E-commerce y analítica</h3><p>Operativa de tienda online y seguimiento del comportamiento del cliente.</p><div class="chips">
+    <span class="chip"><img src="https://cdn.simpleicons.org/woocommerce/96588A" alt="WooCommerce" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:this.alt.slice(0,2)}))">WooCommerce</span>
+    <span class="chip"><img src="https://cdn.simpleicons.org/googleanalytics/E37400" alt="Google Analytics" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:this.alt.slice(0,2)}))">Google Analytics</span>
+    <span class="chip"><img src="https://cdn.simpleicons.org/microsoftclarity/0078D4" alt="Microsoft Clarity" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:this.alt.slice(0,2)}))">Microsoft Clarity</span>
+    </div></div>
+    <div class="tile hl wide"><span class="n">05</span><h3>IA y productividad</h3><p>Conocimientos de IA aplicada: automatizar tareas repetitivas y crear herramientas a medida, como calendarios de contenido. Organización y datos en el día a día.</p><div class="chips">
+    <span class="chip"><img src="https://cdn.simpleicons.org/claude/D97757" alt="Claude" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:this.alt.slice(0,2)}))">Claude</span>
+    <span class="chip"><img src="https://cdn.simpleicons.org/notion/000000" alt="Notion" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:this.alt.slice(0,2)}))">Notion</span>
+    <span class="chip"><img src="https://cdn.simpleicons.org/googlesheets/34A853" alt="Google Sheets" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:this.alt.slice(0,2)}))">Google Sheets</span>
+    <span class="chip"><img src="https://cdn.simpleicons.org/microsoftoffice/D83B01" alt="Office" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:this.alt.slice(0,2)}))">Office</span>
+    </div></div>
+  </div>
+</div></section>
+
+<section class="panel p-blue part" id="trabajos" data-t="Redes sociales"><div class="wrap">
+  <span class="num rv">01</span>
+  <h2 class="rv">Redes<br>sociales</h2>
+  <p class="subs rv">Feed · Stories · Reels y TikTok · Influencer marketing</p>
+</div></section>
+
+<section class="panel p-grey" data-t="Feed"><article class="wrap case">
+  <div class="media"><div class="grid6 stag">
+    <div class="ph">Post 1</div><div class="ph">Post 2</div><div class="ph">Post 3</div>
+    <div class="ph">Post 4</div><div class="ph">Post 5</div><div class="ph">Post 6</div>
+  </div></div>
+  <div>
+    <span class="eyebrow rv">Feed</span>
+    <h3 class="rv">Feed de Instagram</h3>
+    <p class="rv">Elaboración de un feed cuidado y coherente con la imagen de marca, para público B2B y B2C, con un estilo que respeta su identidad, pero sin perder su esencia.</p>
+    <ul class="rv">
+      <li><b>Inspiración</b>[Describe la referencia visual]</li>
+      <li><b>Proyectos</b>Proyectos y espacios donde vive el diseño.</li>
+      <li><b>Productos</b>Producto en contexto, con color y textura.</li>
+    </ul>
+  </div>
+</article></section>
+
+<section class="panel p-light" data-t="Stories"><article class="wrap case full">
+  <div><span class="eyebrow rv">Stories</span><h3 class="rv" style="margin:0">Stories de Instagram</h3></div>
+  <div class="phones five stag">
+    <figure><div class="phone zoom">[STORY<br>promoción]</div><figcaption>01 Campaña promocional<small>[Oferta, lanzamiento o descuento]</small></figcaption></figure>
+    <figure><div class="phone zoom">[STORY<br>encuesta]</div><figcaption>02 Encuesta<small>[Pregunta a la comunidad]</small></figcaption></figure>
+    <figure><div class="phone zoom">[STORY<br>producto]</div><figcaption>03 Producto<small>[Producto en contexto]</small></figcaption></figure>
+    <figure><div class="phone zoom">[STORY<br>colaboración]</div><figcaption>04 Colaboración<small>[Creador o marca invitada]</small></figcaption></figure>
+    <figure><div class="phone zoom">[STORY<br>detrás de cámaras]</div><figcaption>05 Detrás de cámaras<small>[Proceso, equipo, día a día]</small></figcaption></figure>
+  </div>
+</article></section>
+
+<section class="panel p-grey" data-t="Reels y TikTok"><article class="wrap case">
+  <div class="media"><div class="phones sm stag">
+    <figure><div class="phone zoom">[VÍDEO 1]</div></figure>
+    <figure><div class="phone zoom">[VÍDEO 2]</div></figure>
+    <figure><div class="phone zoom">[VÍDEO 3]</div></figure>
+  </div></div>
+  <div>
+    <span class="eyebrow rv">Vídeo</span>
+    <h3 class="rv">Reels y TikTok</h3>
+    <ul class="rv">
+      <li><b>Edición de vídeo</b>CapCut y Premiere Pro</li>
+      <li><b>Diseño e imagen</b>Canva, Photoshop, Illustrator y Figma</li>
+      <li><b>Formatos</b>Reels, TikTok y stories</li>
+    </ul>
+  </div>
+</article></section>
+
+<section class="panel p-light" data-t="Influencer marketing"><article class="wrap case full">
+  <div class="hdr">
+    <div><span class="eyebrow rv">Creadores</span><h3 class="rv">Influencer marketing</h3></div>
+    <p class="rv">Colaboraciones con creadores de contenido.</p>
+  </div>
+  <div class="phones five sm stag">
+    <figure><div class="phone zoom">[CREADOR 1]</div><figcaption>[@creador]<small>[Tipo de colaboración · resultado]</small></figcaption></figure>
+    <figure><div class="phone zoom">[CREADOR 2]</div><figcaption>[@creador]<small>[Tipo de colaboración · resultado]</small></figcaption></figure>
+    <figure><div class="phone zoom">[CREADOR 3]</div><figcaption>[@creador]<small>[Tipo de colaboración · resultado]</small></figcaption></figure>
+    <figure><div class="phone zoom">[CREADOR 4]</div><figcaption>[@creador]<small>[Tipo de colaboración · resultado]</small></figcaption></figure>
+    <figure><div class="phone zoom">[CREADOR 5]</div><figcaption>[@creador]<small>[Tipo de colaboración · resultado]</small></figcaption></figure>
+  </div>
+</article></section>
+
+<section class="panel p-blue part" data-t="Marketing digital"><div class="wrap">
+  <span class="num rv">02</span>
+  <h2 class="rv">Marketing<br>digital</h2>
+  <p class="subs rv">Email marketing · Newsletters · Flujos automatizados</p>
+</div></section>
+
+<section class="panel p-grey" data-t="Email marketing"><article class="wrap case">
+  <div class="media"><div class="phones sm stag">
+    <figure><div class="phone zoom">[EMAIL 1]</div><figcaption>Newsletter B2C<small>[Campaña]</small></figcaption></figure>
+    <figure><div class="phone zoom">[EMAIL 2]</div><figcaption>Salone del Mobile<small>Especial</small></figcaption></figure>
+    <figure><div class="phone zoom">[EMAIL 3]</div><figcaption>Prescriptores B2B<small>Trimestral</small></figcaption></figure>
+    <figure><div class="phone zoom">[EMAIL 4]</div><figcaption>Flujo automatizado<small>Reactivación · carrito</small></figcaption></figure>
+  </div></div>
+  <div>
+    <span class="eyebrow rv">Email</span>
+    <h3 class="rv">Email marketing</h3>
+    <p class="rv">Campañas, flujos y automatizaciones en Mailchimp.</p>
+    <ul class="rv">
+      <li><b>Newsletters</b>Campañas B2B y B2C de campaña y de lanzamiento. Especial para el Salone del Mobile. Trimestrales para prescriptores B2B.</li>
+      <li><b>Flujos automatizados</b>Reactivación de clientes a 60 y 180 días, además del flujo de carrito abandonado.</li>
+    </ul>
+  </div>
+</article></section>
+
+<section class="panel p-blue part" data-t="E-commerce"><div class="wrap">
+  <span class="num rv">03</span>
+  <h2 class="rv">E-commerce</h2>
+  <p class="subs rv">Catálogo · UX y conversión · Flujo de compra</p>
+</div></section>
+
+<section class="panel p-grey" data-t="Resultados e-commerce"><article class="wrap case">
+  <div>
+    <span class="eyebrow rv">Conocimientos y resultados</span>
+    <h3 class="rv">Optimizar para vender más.</h3>
+    <div class="hito rv"><small>Hito</small><span>Casi duplicar las ventas online año sobre año (YoY), la mayoría con tráfico orgánico.</span></div>
+  </div>
+  <ul class="rv">
+    <li><b>Optimización de catálogo</b>Mejora de fichas de producto, categorías, atributos e imágenes para facilitar la búsqueda y la decisión de compra.</li>
+    <li><b>Mejoras de UX para la conversión</b>Seguimiento de la web para mejorar la experiencia del cliente y su interfaz.</li>
+    <li><b>Flujo de compra</b>Revisión del recorrido del cliente, del carrito al pago, para reducir fricción y aumentar la conversión.</li>
+  </ul>
+</article></section>
+
+<section class="panel p-light" id="proceso" data-t="Proceso"><div class="wrap">
+  <span class="eyebrow rv">Proceso</span>
+  <h2 class="rv">Cómo trabajo</h2>
+  <div class="steps stag">
+    <div class="step"><small>01</small><h3>Estrategia</h3><p>Objetivos, público y líneas de contenido.</p></div>
+    <div class="step"><small>02</small><h3>Calendario editorial</h3><p>Planificación de formatos, fechas y mensajes.</p></div>
+    <div class="step"><small>03</small><h3>Creación</h3><p>Diseño y edición en Canva, Figma, CapCut y Premiere Pro.</p></div>
+    <div class="step"><small>04</small><h3>Publicación y análisis</h3><p>Programación en Meta Business Suite y seguimiento de resultados.</p></div>
+  </div>
+  <p class="big-blue rv">De la idea a la pieza publicada.</p>
+</div></section>
+
+<section class="panel p-grey" id="formacion" data-t="Certificados"><div class="wrap">
+  <span class="eyebrow rv">Formación</span>
+  <h2 class="rv" style="font-size:clamp(2rem,4vw,3.2rem)">Certificados</h2>
+  <p class="rv" style="margin-top:16px;color:#333">Marketing y Publicidad · [CENTRO / AÑO]</p>
+  <div class="cert stag"><div class="ph">[CERTIFICADO 1]</div><div class="ph">[CERTIFICADO 2]</div><div class="ph">[CERTIFICADO 3]</div></div>
+</div></section>
+
+<section class="panel p-dark contact" id="contacto" data-t="Contacto"><div class="wrap">
+  <span class="eyebrow rv">Contacto</span>
+  <h2 class="rv">¿Trabajamos <span>juntos?</span></h2>
+  <div class="links rv">
+    <a class="btn dark" href="mailto:[tu-email]">[tu-email]</a>
+    <a class="btn line" href="#">LinkedIn</a>
+    <a class="btn line" href="#">Instagram</a>
+    <a class="btn line" href="#">Descargar CV</a>
+  </div>
+  <p class="note rv">[Teléfono · Ciudad · Disponibilidad]</p>
+</div>
+<footer>© 2026 Laura Romero · Marketing Digital, Social Media y E-commerce</footer></section>
+
+<div class="pop" aria-hidden="true"></div>
+
+<script>
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const h1=document.querySelector('.hero h1');
+h1.setAttribute('aria-label',h1.textContent);
+h1.innerHTML=[...h1.textContent].map((c,i)=>`<span class="ch" style="--i:${i}" aria-hidden="true">${c}</span>`).join('');
+const panels=[...document.querySelectorAll('.panel')];
+// escalonado dentro de cada página
+panels.forEach(p=>{
+  p.querySelectorAll('.stag').forEach(g=>[...g.children].forEach((el,i)=>el.style.setProperty('--i',i+1)));
+  p.querySelectorAll('.rv').forEach((el,i)=>el.style.setProperty('--i',i));
+});
+// puntos laterales
+const dots=document.querySelector('.dots');
+panels.forEach((p,i)=>{if(!p.id)p.id='p'+i;const a=document.createElement('a');a.href='#'+p.id;a.title=p.dataset.t||'';p.dot=a;dots.appendChild(a)});
+// cada página se activa (y se reproduce su entrada) al ocupar la pantalla
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  e.target.classList.toggle('active',e.isIntersecting);
+  if(e.isIntersecting){panels.forEach(p=>p.dot.classList.toggle('on',p===e.target))}
+}),{threshold:.5});
+panels.forEach(p=>io.observe(p));
+// contadores
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);
+  const el=e.target,m=el.textContent.match(/^(\D*)([\d.,]+)(.*)$/);if(!m||rm)return;
+  const dec=m[2].includes(',')?m[2].split(',')[1].length:0,end=parseFloat(m[2].replace('.','').replace(',','.')),t0=performance.now();
+  (function f(t){const k=Math.min((t-t0)/1400,1),v=end*(1-Math.pow(1-k,3));
+    el.textContent=m[1]+(dec?v.toFixed(dec).replace('.',','):Math.round(v).toLocaleString('es-ES'))+m[3];
+    if(k<1)requestAnimationFrame(f)})(t0);
+}),{threshold:.6});
+document.querySelectorAll('.kpi b').forEach(b=>co.observe(b));
+// barra de progreso y parallax de la firma
+const bar=document.querySelector('.progress'),sig=document.querySelector('.sig');
+addEventListener('scroll',()=>{
+  const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+  bar.style.width=(y/h*100)+'%';
+  if(!rm)sig.style.setProperty('--py',(-y*.12)+'px');
+},{passive:true});
+// botones magnéticos y tarjetas 3D
+if(!rm&&matchMedia('(hover:hover)').matches){
+  document.querySelectorAll('.btn').forEach(b=>{
+    b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.2}px,${(e.clientY-r.top-r.height/2)*.3}px)`});
+    b.addEventListener('mouseleave',()=>b.style.transform='');
+  });
+  document.querySelectorAll('.tile').forEach(c=>{
+    c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      c.style.transform=`perspective(700px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-4px)`});
+    c.addEventListener('mouseleave',()=>c.style.transform='');
+  });
+}
+// pop-up: se abre con clic y se cierra con clic fuera, con la cruz o con Esc
+const pop=document.querySelector('.pop');
+const show=el=>{const c=el.cloneNode(true);c.classList.remove('zoom');pop.innerHTML='<button class="x" aria-label="Cerrar">✕</button>';pop.appendChild(c);pop.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden';requestAnimationFrame(()=>pop.classList.add('on'))};
+const hide=()=>{pop.classList.remove('on');pop.setAttribute('aria-hidden','true');document.documentElement.style.overflow=''};
+document.querySelectorAll('.zoom').forEach(el=>el.addEventListener('click',()=>show(el)));
+pop.addEventListener('click',e=>{if(!e.target.closest('.phone'))hide()});
+addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+</script>
+</body>
+</html>
